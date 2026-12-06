@@ -1,0 +1,5 @@
+[
+  { "name": "Иван Петров", "age": 20, "group": "ЗКИСП-25", "active": true },
+  { "name": "Мария Сидорова", "age": 21, "group": "ЗКИСП-9-24", "active": false },
+  { "name": "Айаал Охлопков", "age": 19, "group": "ЗКИСП-25", "active": true }
+]
