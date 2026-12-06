@@ -19,6 +19,9 @@ export const FORMAT_LABELS: Record<FormatId, string> = {
   mdl: 'MDL',
 };
 
+// Форматы, которые сейчас можно выбрать в интерфейсе.
+export const SUPPORTED_FORMATS = Object.keys(handlers) as FormatId[];
+
 export function getHandler(id: FormatId): FormatHandler {
   const handler = handlers[id];
   if (!handler) {
