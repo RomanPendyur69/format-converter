@@ -1,14 +1,18 @@
 import { ConversionError } from '../types/errors';
 import type { FormatHandler, FormatId } from '../types/formats';
 import { csvFormat } from './csv';
+import { ekvFormat } from './ekv';
 import { jsonFormat } from './json';
+import { mdlFormat } from './mdl';
 import { xmlFormat } from './xml';
 
-// Реестр форматов. ЕКВ и MDL будут добавлены в следующих блоках.
+// Реестр форматов: чтобы добавить новый формат, достаточно одного файла и одной строки здесь.
 const handlers: Partial<Record<FormatId, FormatHandler>> = {
   json: jsonFormat,
   xml: xmlFormat,
   csv: csvFormat,
+  ekv: ekvFormat,
+  mdl: mdlFormat,
 };
 
 export const FORMAT_LABELS: Record<FormatId, string> = {

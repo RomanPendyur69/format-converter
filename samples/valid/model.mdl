@@ -1,0 +1,77 @@
+(object Petal
+    version  50
+    _written  "format-converter"
+    charSet  0)
+
+(object Design "Logical View"
+    is_unit  TRUE
+    is_loaded  TRUE
+    root_category  (object Class_Category "Logical View"
+        is_unit  TRUE
+        is_loaded  TRUE
+        exportControl  "Public"
+        global  TRUE
+        logical_models  (list unit_reference_list
+            (object Class "Человек"
+                exportControl  "Public"
+                class_attributes  (list class_attribute_list
+                    (object ClassAttribute "имя"
+                        type  "строка"
+                        exportControl  "Public")
+                    (object ClassAttribute "дата_рождения"
+                        type  "строка"
+                        exportControl  "Public")))
+            (object Class "Студент"
+                exportControl  "Public"
+                superclasses  (list inheritance_relationship_list
+                    (object Inheritance_Relationship
+                        supplier  "Logical View::Человек"))
+                class_attributes  (list class_attribute_list
+                    (object ClassAttribute "возраст"
+                        type  "число"
+                        exportControl  "Public")
+                    (object ClassAttribute "очная_форма"
+                        type  "логический"
+                        exportControl  "Public")))
+            (object Class "Преподаватель"
+                exportControl  "Public"
+                superclasses  (list inheritance_relationship_list
+                    (object Inheritance_Relationship
+                        supplier  "Logical View::Человек"))
+                class_attributes  (list class_attribute_list
+                    (object ClassAttribute "должность"
+                        type  "строка"
+                        exportControl  "Public")))
+            (object Class "Группа"
+                exportControl  "Public"
+                class_attributes  (list class_attribute_list
+                    (object ClassAttribute "название"
+                        type  "строка"
+                        exportControl  "Public")))
+            (object Class "Практика"
+                exportControl  "Public"
+                class_attributes  (list class_attribute_list
+                    (object ClassAttribute "код"
+                        type  "строка"
+                        exportControl  "Public")))
+            (object Association "входит_в"
+                kind  "многие-к-одному"
+                roles  (list role_list
+                    (object Role "Студент"
+                        supplier  "Logical View::Студент")
+                    (object Role "Группа"
+                        supplier  "Logical View::Группа")))
+            (object Association "проходит"
+                kind  "один-ко-многим"
+                roles  (list role_list
+                    (object Role "Группа"
+                        supplier  "Logical View::Группа")
+                    (object Role "Практика"
+                        supplier  "Logical View::Практика")))
+            (object Association "руководит"
+                kind  "один-ко-многим"
+                roles  (list role_list
+                    (object Role "Преподаватель"
+                        supplier  "Logical View::Преподаватель")
+                    (object Role "Практика"
+                        supplier  "Logical View::Практика"))))))

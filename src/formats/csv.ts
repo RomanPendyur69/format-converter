@@ -1,7 +1,7 @@
 import Papa from 'papaparse';
 import { isDataObject } from '../core/guards';
 import { inferValue } from '../core/infer';
-import { ensureTree } from '../model/modelToData';
+import { ensureTree, modelToRows } from '../model/modelToData';
 import type { DataObject, DataValue } from '../types/dataTree';
 import { ConversionError } from '../types/errors';
 import type { FormatHandler } from '../types/formats';
@@ -83,7 +83,9 @@ export const csvFormat: FormatHandler = {
   },
 
   serialize(data) {
-    const rows = findRows(ensureTree(data)).map(toRow);
+    const source: DataValue[] =
+      data.kind === 'model' ? modelToRows(data.value) : findRows(ensureTree(data));
+    const rows = source.map(toRow);
     if (rows.length === 0) throw new ConversionError('Нет данных для записи в CSV');
 
     const headers: string[] = [];

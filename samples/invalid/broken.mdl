@@ -1,0 +1,9 @@
+(object Petal
+    version  50
+    charSet  0)
+
+(object Design "Logical View"
+    root_category  (object Class_Category "Logical View"
+        logical_models  (list unit_reference_list
+            (object Class "Студент"
+                exportControl  "Public"
